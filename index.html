@@ -3,52 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المنصة السحابية لتدبير المديرية 2026</title>
+    <title>المنصة السحابية المتكاملة لتدبير المديرية 2026</title>
     
-    <!-- Firebase SDKs (Compatibility Mode) -->
+    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-database-compat.js"></script>
     
+    <!-- External Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
     <style>
-        /* التنسيقات الأصلية الخاصة بك مع تحسينات بسيطة */
         :root { 
             --primary: #1a5276; --secondary: #27ae60; --accent: #e67e22;
             --info: #2980b9; --danger: #c0392b; --sidebar-width: 250px; --bg: #f4f7f6; 
             --purple: #8e44ad; --dark-blue: #2c3e50;
         }
-        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); margin: 0; display: flex; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); margin: 0; display: flex; color: #333; }
         .sidebar { width: var(--sidebar-width); background: var(--dark-blue); color: white; height: 100vh; position: fixed; right: 0; top: 0; padding-top: 20px; z-index: 1000; }
         .sidebar h2 { text-align: center; font-size: 1.1rem; padding: 0 10px 20px; border-bottom: 1px solid #34495e; }
-        .sidebar ul { list-style: none; padding: 0; }
-        .sidebar ul li { padding: 15px 20px; cursor: pointer; border-bottom: 1px solid #34495e; transition: 0.3s; }
+        .sidebar ul { list-style: none; padding: 0; margin: 0; }
+        .sidebar ul li { padding: 15px 20px; cursor: pointer; border-bottom: 1px solid #34495e; transition: 0.3s; display: flex; align-items: center; gap: 10px; }
         .sidebar ul li:hover, .sidebar ul li.active { background: var(--primary); }
         .main-content { flex: 1; margin-right: var(--sidebar-width); padding: 20px; min-height: 100vh; box-sizing: border-box; }
         header { background: white; padding: 15px 25px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
         .section-box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 30px; display: none; }
         .section-box.active { display: block; }
         .form-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 15px; }
-        input, select, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 4px; width: 100%; box-sizing: border-box; }
-        button { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        input, select, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 4px; width: 100%; box-sizing: border-box; font-family: inherit; }
+        button { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.3s; }
         .btn-save { background: var(--secondary); color: white; width: 100%; margin-bottom: 10px; }
         .btn-update { background: var(--accent) !important; color: white; }
+        .btn-excel { background: #1d6f42; color: white; display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; margin-bottom: 10px; }
+        .btn-delete { background: #e74c3c; color: white; padding: 5px 8px; margin-left: 2px; }
+        .btn-edit { background: #f1c40f; color: #333; padding: 5px 8px; }
         .table-container { overflow-x: auto; margin-top: 15px; }
         table { width: 100%; border-collapse: collapse; background: white; font-size: 0.8rem; min-width: 1000px; }
         th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
         th { background-color: var(--primary); color: white; }
-        .tabs { display: flex; gap: 5px; margin-bottom: 15px; flex-wrap: wrap; }
-        .tab-btn { padding: 10px 15px; cursor: pointer; background: #eee; border: none; border-radius: 5px; }
+        .tabs { display: flex; gap: 5px; margin-bottom: 15px; border-bottom: 2px solid #eee; flex-wrap: wrap; }
+        .tab-btn { padding: 10px 15px; cursor: pointer; background: #eee; border: none; border-radius: 5px 5px 0 0; font-weight: bold; font-size: 0.9rem; }
         .tab-btn.active { background: var(--info); color: white; }
         .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .chart-card { background: #fff; padding: 15px; border-radius: 10px; border-top: 4px solid var(--primary); }
+        .chart-card { background: #fff; padding: 15px; border-radius: 10px; border-top: 4px solid var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
     </style>
 </head>
 <body>
 
 <div class="sidebar">
-    <h2>مديرية سيدي سليمان - السحابة</h2>
+    <h2>مديرية سيدي سليمان 2026</h2>
     <ul>
         <li class="active" onclick="showSection('dashSection', this)">📊 لوحة القيادة</li>
         <li onclick="showSection('lawSection', this)">⚖️ الشؤون القانونية</li>
@@ -60,16 +63,15 @@
 <div class="main-content">
     <header>
         <h3 id="currentTitle">📊 لوحة القيادة (مزامنة مباشرة ⚡)</h3>
-        <div id="status" style="color: var(--secondary); font-size: 0.8rem;">متصل بالسيرفر ✅</div>
         <div id="dateNow" style="font-weight: bold; color: var(--primary);"></div>
     </header>
 
     <!-- DASHBOARD -->
     <div id="dashSection" class="section-box active">
         <div class="charts-grid">
-            <div class="chart-card"><canvas id="lawChart"></canvas></div>
-            <div class="chart-card"><canvas id="commChart"></canvas></div>
-            <div class="chart-card"><canvas id="otherChart"></canvas></div>
+            <div class="chart-card"><h4>⚖️ ملفات قانونية</h4><canvas id="lawChart"></canvas></div>
+            <div class="chart-card"><h4>📢 أنشطة التواصل</h4><canvas id="commChart"></canvas></div>
+            <div class="chart-card"><h4>🤝 الشراكات والتراخيص</h4><canvas id="otherChart"></canvas></div>
         </div>
     </div>
 
@@ -78,7 +80,10 @@
         <h2>⚖️ تدبير الشؤون القانونية</h2>
         <div class="tabs">
             <button class="tab-btn active" onclick="switchTab('law', 'lawDispute', this)">المنازعات العامة</button>
-            <!-- بقية التبويبات تظل كما هي في كودك الأصلي -->
+            <button class="tab-btn" onclick="switchTab('law', 'lawCourt', this)">تتبع الدعاوى</button>
+            <button class="tab-btn" onclick="switchTab('law', 'lawAttack', this)">الاعتداءات</button>
+            <button class="tab-btn" onclick="switchTab('law', 'lawAccident', this)">🚑 الحوادث</button>
+            <button class="tab-btn" onclick="switchTab('law', 'lawAssoc', this)">👨‍👩‍👧‍👦 الجمعيات</button>
         </div>
         
         <div id="lawDispute">
@@ -92,23 +97,119 @@
                     <input type="text" id="lawDefen" placeholder="المشتكى عليه">
                     <input type="text" id="lawAction" placeholder="الإجراءات المتخذة">
                 </div>
-                <button type="submit" id="btn-lawForm" class="btn-save">حفظ في السحابة +</button>
+                <button type="submit" id="btn-lawForm" class="btn-save">حفظ سحابي +</button>
             </form>
-            <div class="table-container">
-                <table id="lawTable">
-                    <thead><tr><th>التاريخ</th><th>الموضوع</th><th>المؤسسة</th><th>إجراءات</th></tr></thead>
-                    <tbody id="lawTableBody"></tbody>
-                </table>
-            </div>
+            <button class="btn-excel" onclick="exportTable('lawTable', 'المنازعات')">⬇️ Excel</button>
+            <div class="table-container"><table id="lawTable"><thead><tr><th>تاريخ</th><th>موضوع</th><th>مؤسسة</th><th>سلك</th><th>مشتكي</th><th>مشتكى عليه</th><th>إجراءات</th><th>عمليات</th></tr></thead><tbody id="lawTableBody"></tbody></table></div>
+        </div>
+
+        <div id="lawCourt" style="display:none;">
+            <form id="courtForm">
+                <div class="form-group">
+                    <input type="text" id="cPlaint" placeholder="المدعي" required>
+                    <input type="text" id="cDefen" placeholder="المدعى عليه" required>
+                    <input type="text" id="cSubj" placeholder="الموضوع">
+                    <input type="text" id="cRep" placeholder="الإنابة">
+                    <input type="text" id="cType" placeholder="نوع المقال">
+                    <input type="text" id="cStatus" placeholder="المآل">
+                    <input type="text" id="cFinal" placeholder="القرار النهائي">
+                </div>
+                <button type="submit" id="btn-courtForm" class="btn-save">حفظ سحابي +</button>
+            </form>
+            <div class="table-container"><table id="courtTable"><thead><tr><th>المدعي</th><th>المدعى عليه</th><th>الموضوع</th><th>المآل</th><th>عمليات</th></tr></thead><tbody id="courtTableBody"></tbody></table></div>
+        </div>
+        
+        <div id="lawAttack" style="display:none;">
+            <form id="attackForm">
+                <div class="form-group">
+                    <input type="text" id="atComm" placeholder="الجماعة" required>
+                    <input type="text" id="atInst" placeholder="المؤسسة" required>
+                    <input type="date" id="atDate" required>
+                    <input type="text" id="atType" placeholder="نوعية الاعتداء">
+                </div>
+                <button type="submit" id="btn-attackForm" class="btn-save">حفظ سحابي +</button>
+            </form>
+            <div class="table-container"><table id="attackTable"><thead><tr><th>الجماعة</th><th>المؤسسة</th><th>التاريخ</th><th>النوع</th><th>عمليات</th></tr></thead><tbody id="attackTableBody"></tbody></table></div>
+        </div>
+
+        <div id="lawAccident" style="display:none;">
+            <form id="accidentForm">
+                <div class="form-group">
+                    <input type="text" id="accName" placeholder="الاسم والنسب" required>
+                    <input type="text" id="accPPR" placeholder="رقم التأجير" required>
+                    <input type="date" id="accDate" required>
+                    <input type="text" id="accPlace" placeholder="مكان الحادثة">
+                </div>
+                <button type="submit" id="btn-accidentForm" class="btn-save">حفظ سحابي +</button>
+            </form>
+            <div class="table-container"><table id="accidentTable"><thead><tr><th>الاسم</th><th>PPR</th><th>التاريخ</th><th>المكان</th><th>عمليات</th></tr></thead><tbody id="accidentTableBody"></tbody></table></div>
+        </div>
+
+        <div id="lawAssoc" style="display:none;">
+            <form id="assocForm">
+                <div class="form-group">
+                    <input type="text" id="asInst" placeholder="المؤسسة" required>
+                    <select id="asLegal"><option value="قانونية">قانونية</option><option value="غير قانونية">غير قانونية</option><option value="في طور التجديد">في طور التجديد</option></select>
+                    <input type="text" id="asName" placeholder="الجمعية">
+                    <input type="date" id="asDate">
+                    <input type="text" id="asPres" placeholder="الرئيس">
+                </div>
+                <button type="submit" id="btn-assocForm" class="btn-save">حفظ سحابي +</button>
+            </form>
+            <div class="table-container"><table id="assocTable"><thead><tr><th>المؤسسة</th><th>الوضعية</th><th>الجمعية</th><th>الرئيس</th><th>عمليات</th></tr></thead><tbody id="assocTableBody"></tbody></table></div>
         </div>
     </div>
-    
-    <!-- الأقسام الأخرى تضاف هنا بنفس الطريقة -->
 
+    <!-- PARTNERSHIP -->
+    <div id="partnerSection" class="section-box">
+        <h2>🤝 تدبير الشراكات</h2>
+        <form id="partForm">
+            <div class="form-group">
+                <input type="text" id="pSides" placeholder="أطراف الشراكة" required>
+                <input type="text" id="pType" placeholder="نوع الشراكة">
+                <input type="text" id="pSubj" placeholder="الموضوع">
+                <input type="date" id="pStart" title="تاريخ البداية">
+                <input type="date" id="pEnd" title="تاريخ النهاية">
+            </div>
+            <button type="submit" id="btn-partForm" class="btn-save">حفظ سحابي +</button>
+        </form>
+        <div class="table-container"><table id="partTable"><thead><tr><th>الأطراف</th><th>النوع</th><th>الموضوع</th><th>البداية</th><th>النهاية</th><th>عمليات</th></tr></thead><tbody id="partTableBody"></tbody></table></div>
+    </div>
+
+    <!-- COMMUNICATION SECTION -->
+    <div id="commSection" class="section-box">
+        <h2>📢 مجال التواصل والتراخيص</h2>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('comm', 'cGen', this)">تواصل عام</button>
+            <button class="tab-btn" onclick="switchTab('comm', 'cDir', this)">أنشطة المدير</button>
+            <button class="tab-btn" onclick="switchTab('comm', 'cLic', this)">📜 التراخيص</button>
+            <button class="tab-btn" onclick="switchTab('comm', 'cInfo', this)">ℹ️ طلب معلومة</button>
+        </div>
+        
+        <div id="cGen">
+            <form id="commGForm"><div class="form-group"><input type="date" id="cgDate" required><input type="text" id="cgTopic" placeholder="الموضوع"></div><button type="submit" id="btn-commGForm" class="btn-save">حفظ سحابي +</button></form>
+            <table id="cgTable"><thead><tr><th>التاريخ</th><th>الموضوع</th><th>عمليات</th></tr></thead><tbody id="cgTableBody"></tbody></table>
+        </div>
+        
+        <div id="cDir" style="display:none;">
+            <form id="dirForm"><div class="form-group"><input type="date" id="cdDate" required><input type="text" id="cdTopic" placeholder="نوع النشاط"><input type="text" id="cdSubject" placeholder="الموضوع"></div><button type="submit" id="btn-dirForm" class="btn-save">حفظ سحابي +</button></form>
+            <table id="cdTable"><thead><tr><th>التاريخ</th><th>النوع</th><th>الموضوع</th><th>عمليات</th></tr></thead><tbody id="cdTableBody"></tbody></table>
+        </div>
+        
+        <div id="cLic" style="display:none;">
+            <form id="licForm"><div class="form-group"><input type="text" id="licSubject" placeholder="الموضوع" required><input type="text" id="licOwner" placeholder="الصاحب"><input type="date" id="licDateIn"></div><button type="submit" id="btn-licForm" class="btn-save">حفظ سحابي +</button></form>
+            <table id="licTable"><thead><tr><th>الموضوع</th><th>الصاحب</th><th>تاريخ الإيداع</th><th>عمليات</th></tr></thead><tbody id="licTableBody"></tbody></table>
+        </div>
+        
+        <div id="cInfo" style="display:none;">
+            <form id="infoForm"><div class="form-group"><input type="text" id="infoSubject" placeholder="الموضوع" required><input type="text" id="infoOwner" placeholder="صاحب الطلب"><input type="date" id="infoDateIn"></div><button type="submit" id="btn-infoForm" class="btn-save">حفظ سحابي +</button></form>
+            <table id="infoTable"><thead><tr><th>الموضوع</th><th>الصاحب</th><th>تاريخ الإيداع</th><th>عمليات</th></tr></thead><tbody id="infoTableBody"></tbody></table>
+        </div>
+    </div>
 </div>
 
 <script>
-    // 1. إعداد Firebase بالمعلومات الخاصة بك
+    // 1. Firebase Configuration[cite: 3]
     const firebaseConfig = {
         apiKey: "AIzaSyDLQWfUU5P7vYGtwX6bRa29XFmkROKUFhA",
         authDomain: "sajcpsidi-slimane.firebaseapp.com",
@@ -122,9 +223,10 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
     let currentEditId = null;
+    let charts = {};
 
-    // 2. وظائف التعامل مع البيانات عبر الإنترنت
-    function saveToFirebase(node, obj, btnId, originalTxt) {
+    // 2. Data Management Functions[cite: 3]
+    function saveToCloud(node, obj, btnId, originalTxt) {
         if (currentEditId) {
             db.ref(node + '/' + currentEditId).set(obj);
             currentEditId = null;
@@ -136,67 +238,71 @@
         }
     }
 
-    function deleteFromFirebase(node, id) {
-        if(confirm('هل تريد حذف هذا السجل من السيرفر نهائياً؟')) {
+    function deleteFromCloud(node, id) {
+        if(confirm('هل تريد حذف السجل نهائياً من السحابة؟')) {
             db.ref(node + '/' + id).remove();
         }
     }
 
-    // 3. المزامنة اللحظية لجميع الأقسام
-    function syncSection(node, tableBodyId, renderFn) {
-        db.ref(node).on('value', (snapshot) => {
-            const data = snapshot.val();
-            const tbody = document.getElementById(tableBodyId);
-            if (!tbody) return;
+    // 3. Realtime Sync for all Sections[cite: 3]
+    function sync(node, tableId, renderFn) {
+        db.ref(node).on('value', (snap) => {
+            const data = snap.val();
+            const tbody = document.getElementById(tableId);
+            if(!tbody) return;
             tbody.innerHTML = '';
-            if (data) {
-                Object.keys(data).forEach((id) => {
-                    tbody.innerHTML += renderFn(id, data[id]);
-                });
+            if(data) {
+                Object.keys(data).forEach(id => tbody.innerHTML += renderFn(id, data[id]));
             }
-            updateCharts(); // تحديث الرسوم البيانية عند كل تغيير
+            updateCharts();
         });
     }
 
-    // مثال لربط قسم الشؤون القانونية
-    syncSection('L_Disp', 'lawTableBody', (id, i) => `
-        <tr>
-            <td>${i.date}</td><td>${i.subject}</td><td>${i.inst}</td>
-            <td>
-                <button class="btn-edit" onclick='editLaw("${id}", ${JSON.stringify(i)})'>📝</button>
-                <button class="btn-delete" onclick='deleteFromFirebase("L_Disp", "${id}")'>🗑️</button>
-            </td>
-        </tr>
-    `);
+    // --- Render Functions ---
+    sync('L_Disp', 'lawTableBody', (id, i) => `<tr><td>${i.date}</td><td>${i.subject}</td><td>${i.inst}</td><td>${i.level}</td><td>${i.plaint}</td><td>${i.defen}</td><td>${i.action}</td><td>${actions('L_Disp', id, i, 'lawForm', 'btn-lawForm')}</td></tr>`);
+    sync('L_Court', 'courtTableBody', (id, i) => `<tr><td>${i.plaint}</td><td>${i.defen}</td><td>${i.subj}</td><td>${i.status}</td><td>${actions('L_Court', id, i, 'courtForm', 'btn-courtForm')}</td></tr>`);
+    sync('L_Atk', 'attackTableBody', (id, i) => `<tr><td>${i.comm}</td><td>${i.inst}</td><td>${i.date}</td><td>${i.type}</td><td>${actions('L_Atk', id, i, 'attackForm', 'btn-attackForm')}</td></tr>`);
+    sync('L_Acc', 'accidentTableBody', (id, i) => `<tr><td>${i.name}</td><td>${i.ppr}</td><td>${i.date}</td><td>${i.place}</td><td>${actions('L_Acc', id, i, 'accidentForm', 'btn-accidentForm')}</td></tr>`);
+    sync('L_Assoc', 'assocTableBody', (id, i) => `<tr><td>${i.inst}</td><td>${i.legal}</td><td>${i.name}</td><td>${i.pres}</td><td>${actions('L_Assoc', id, i, 'assocForm', 'btn-assocForm')}</td></tr>`);
+    sync('P_Data', 'partTableBody', (id, i) => `<tr><td>${i.sides}</td><td>${i.type}</td><td>${i.subj}</td><td>${i.start}</td><td>${i.end}</td><td>${actions('P_Data', id, i, 'partForm', 'btn-partForm')}</td></tr>`);
+    sync('C_Gen', 'cgTableBody', (id, i) => `<tr><td>${i.date}</td><td>${i.topic}</td><td>${actions('C_Gen', id, i, 'commGForm', 'btn-commGForm')}</td></tr>`);
+    sync('C_Dir', 'cdTableBody', (id, i) => `<tr><td>${i.date}</td><td>${i.topic}</td><td>${i.subject}</td><td>${actions('C_Dir', id, i, 'dirForm', 'btn-dirForm')}</td></tr>`);
+    sync('C_Lic', 'licTableBody', (id, i) => `<tr><td>${i.subject}</td><td>${i.owner}</td><td>${i.dateIn}</td><td>${actions('C_Lic', id, i, 'licForm', 'btn-licForm')}</td></tr>`);
+    sync('C_Info', 'infoTableBody', (id, i) => `<tr><td>${i.subject}</td><td>${i.owner}</td><td>${i.dateIn}</td><td>${actions('C_Info', id, i, 'infoForm', 'btn-infoForm')}</td></tr>`);
 
-    // 4. معالجة النماذج
-    document.getElementById('lawForm').onsubmit = (e) => {
-        e.preventDefault();
-        const obj = {
-            date: document.getElementById('lawDate').value,
-            subject: document.getElementById('lawSubject').value,
-            inst: document.getElementById('lawInst').value,
-            level: document.getElementById('lawLevel').value,
-            plaint: document.getElementById('lawPlaint').value,
-            defen: document.getElementById('lawDefen').value,
-            action: document.getElementById('lawAction').value
-        };
-        saveToFirebase('L_Disp', obj, 'btn-lawForm', 'حفظ في السحابة +');
-        e.target.reset();
-    };
-
-    function editLaw(id, item) {
-        currentEditId = id;
-        document.getElementById('lawDate').value = item.date;
-        document.getElementById('lawSubject').value = item.subject;
-        document.getElementById('lawInst').value = item.inst;
-        const btn = document.getElementById('btn-lawForm');
-        btn.innerText = "تحديث البيانات في السيرفر 📝";
-        btn.classList.add('btn-update');
-        window.scrollTo(0,0);
+    function actions(node, id, data, formId, btnId) {
+        return `<td><button class="btn-edit" onclick='editData("${id}", ${JSON.stringify(data)}, "${formId}", "${btnId}")'>📝</button>
+                <button class="btn-delete" onclick='deleteFromCloud("${node}", "${id}")'>🗑️</button></td>`;
     }
 
-    // التبديل بين الأقسام
+    // 4. Form Handlers[cite: 3]
+    function editData(id, data, formId, btnId) {
+        currentEditId = id;
+        const form = document.getElementById(formId);
+        Object.keys(data).forEach(key => {
+            const field = form.elements[key] || form.querySelector(`[id$="${key.charAt(0).toUpperCase() + key.slice(1)}"]`);
+            if(field) field.value = data[key];
+        });
+        const btn = document.getElementById(btnId);
+        btn.innerText = "تحديث البيانات سحابياً 📝";
+        btn.classList.add('btn-update');
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    document.getElementById('lawForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('L_Disp', {date: lawDate.value, subject: lawSubject.value, inst: lawInst.value, level: lawLevel.value, plaint: lawPlaint.value, defen: lawDefen.value, action: lawAction.value}, 'btn-lawForm', 'حفظ سحابي +'); e.target.reset(); };
+    document.getElementById('courtForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('L_Court', {plaint: cPlaint.value, defen: cDefen.value, subj: cSubj.value, rep: cRep.value, type: cType.value, status: cStatus.value, final: cFinal.value}, 'btn-courtForm', 'حفظ سحابي +'); e.target.reset(); };
+    document.getElementById('attackForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('L_Atk', {comm: atComm.value, inst: atInst.value, date: atDate.value, type: atType.value}, 'btn-attackForm', 'حفظ سحابي +'); e.target.reset(); };
+    document.getElementById('accidentForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('L_Acc', {name: accName.value, ppr: accPPR.value, date: accDate.value, place: accPlace.value}, 'btn-accidentForm', 'حفظ سحابي +'); e.target.reset(); };
+    document.getElementById('assocForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('L_Assoc', {inst: asInst.value, legal: asLegal.value, name: asName.value, date: asDate.value, pres: asPres.value}, 'btn-assocForm', 'حفظ سحابي +'); e.target.reset(); };
+    document.getElementById('partForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('P_Data', {sides: pSides.value, type: pType.value, subj: pSubj.value, start: pStart.value, end: pEnd.value}, 'btn-partForm', 'حفظ سحابي +'); e.target.reset(); };
+    document.getElementById('commGForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('C_Gen', {date: cgDate.value, topic: cgTopic.value}, 'btn-commGForm', 'حفظ سحابي +'); e.target.reset(); };
+    document.getElementById('dirForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('C_Dir', {date: cdDate.value, topic: cdTopic.value, subject: cdSubject.value}, 'btn-dirForm', 'حفظ سحابي +'); e.target.reset(); };
+    document.getElementById('licForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('C_Lic', {subject: licSubject.value, owner: licOwner.value, dateIn: licDateIn.value}, 'btn-licForm', 'حفظ سحابي +'); e.target.reset(); };
+    document.getElementById('infoForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('C_Info', {subject: infoSubject.value, owner: infoOwner.value, dateIn: infoDateIn.value}, 'btn-infoForm', 'حفظ سحابي +'); e.target.reset(); };
+
+    // 5. Utility Functions[cite: 3]
+    function exportTable(id, name) { XLSX.utils.writeFile(XLSX.utils.table_to_book(document.getElementById(id)), `${name}.xlsx`); }
+    
     function showSection(id, el) {
         document.querySelectorAll('.section-box').forEach(s => s.classList.remove('active'));
         document.getElementById(id).classList.add('active');
@@ -204,9 +310,29 @@
         el.classList.add('active');
     }
 
-    // تهيئة التاريخ
+    function switchTab(s, id, b) {
+        b.parentElement.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const groups = { law: ['lawDispute','lawCourt','lawAttack','lawAccident','lawAssoc'], comm: ['cGen','cDir','cLic','cInfo'] };
+        groups[s].forEach(t => document.getElementById(t).style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+    }
+
+    function updateCharts() {
+        const getCount = (node, callback) => db.ref(node).once('value', s => callback(s.numChildren()));
+        getCount('L_Disp', c1 => getCount('L_Court', c2 => getCount('L_Atk', c3 => {
+            charts.law.data.datasets[0].data = [c1, c2, c3];
+            charts.law.update();
+        })));
+    }
+
     window.onload = () => {
+        const ctxConfig = (label, color) => ({ type: 'bar', data: { labels: ['A', 'B', 'C'], datasets: [{ label, data: [0,0,0], backgroundColor: color }] } });
+        charts.law = new Chart(document.getElementById('lawChart'), ctxConfig('إحصائيات القانونية', '#1a5276'));
+        charts.comm = new Chart(document.getElementById('commChart'), ctxConfig('إحصائيات التواصل', '#2980b9'));
+        charts.other = new Chart(document.getElementById('otherChart'), ctxConfig('الشراكة والتراخيص', '#27ae60'));
         document.getElementById('dateNow').innerText = new Date().toLocaleDateString('ar-MA');
+        updateCharts();
     };
 </script>
 </body>
