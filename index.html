@@ -34,10 +34,11 @@
         button { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.3s; }
         .btn-save { background: var(--secondary); color: white; width: 100%; margin-bottom: 10px; }
         .btn-update { background: var(--accent) !important; color: white; }
-        .btn-excel { background: #1d6f42; color: white; display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; margin-bottom: 10px; }
+        .btn-excel { background: #1d6f42; color: white; display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; margin: 10px 0; }
+        .btn-excel:hover { background: #145a32; }
         .btn-delete { background: #e74c3c; color: white; padding: 5px 8px; margin-left: 2px; }
         .btn-edit { background: #f1c40f; color: #333; padding: 5px 8px; }
-        .table-container { overflow-x: auto; margin-top: 15px; }
+        .table-container { overflow-x: auto; margin-top: 5px; }
         table { width: 100%; border-collapse: collapse; background: white; font-size: 0.8rem; min-width: 1000px; }
         th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
         th { background-color: var(--primary); color: white; }
@@ -86,6 +87,7 @@
             <button class="tab-btn" onclick="switchTab('law', 'lawAssoc', this)">👨‍👩‍👧‍👦 الجمعيات</button>
         </div>
         
+        <!-- Tab: المنازعات -->
         <div id="lawDispute">
             <form id="lawForm">
                 <div class="form-group">
@@ -99,10 +101,11 @@
                 </div>
                 <button type="submit" id="btn-lawForm" class="btn-save">حفظ سحابي +</button>
             </form>
-            <button class="btn-excel" onclick="exportTable('lawTable', 'المنازعات')">⬇️ Excel</button>
+            <button class="btn-excel" onclick="exportTable('lawTable', 'المنازعات_العامة')">⬇️ تصدير المنازعات إلى Excel</button>
             <div class="table-container"><table id="lawTable"><thead><tr><th>تاريخ</th><th>موضوع</th><th>مؤسسة</th><th>سلك</th><th>مشتكي</th><th>مشتكى عليه</th><th>إجراءات</th><th>عمليات</th></tr></thead><tbody id="lawTableBody"></tbody></table></div>
         </div>
 
+        <!-- Tab: الدعاوى -->
         <div id="lawCourt" style="display:none;">
             <form id="courtForm">
                 <div class="form-group">
@@ -116,9 +119,11 @@
                 </div>
                 <button type="submit" id="btn-courtForm" class="btn-save">حفظ سحابي +</button>
             </form>
+            <button class="btn-excel" onclick="exportTable('courtTable', 'تتبع_الدعاوى')">⬇️ تصدير الدعاوى إلى Excel</button>
             <div class="table-container"><table id="courtTable"><thead><tr><th>المدعي</th><th>المدعى عليه</th><th>الموضوع</th><th>المآل</th><th>عمليات</th></tr></thead><tbody id="courtTableBody"></tbody></table></div>
         </div>
         
+        <!-- Tab: الاعتداءات -->
         <div id="lawAttack" style="display:none;">
             <form id="attackForm">
                 <div class="form-group">
@@ -129,9 +134,11 @@
                 </div>
                 <button type="submit" id="btn-attackForm" class="btn-save">حفظ سحابي +</button>
             </form>
+            <button class="btn-excel" onclick="exportTable('attackTable', 'سجل_الاعتداءات')">⬇️ تصدير الاعتداءات إلى Excel</button>
             <div class="table-container"><table id="attackTable"><thead><tr><th>الجماعة</th><th>المؤسسة</th><th>التاريخ</th><th>النوع</th><th>عمليات</th></tr></thead><tbody id="attackTableBody"></tbody></table></div>
         </div>
 
+        <!-- Tab: الحوادث -->
         <div id="lawAccident" style="display:none;">
             <form id="accidentForm">
                 <div class="form-group">
@@ -142,9 +149,11 @@
                 </div>
                 <button type="submit" id="btn-accidentForm" class="btn-save">حفظ سحابي +</button>
             </form>
+            <button class="btn-excel" onclick="exportTable('accidentTable', 'سجل_الحوادث')">⬇️ تصدير الحوادث إلى Excel</button>
             <div class="table-container"><table id="accidentTable"><thead><tr><th>الاسم</th><th>PPR</th><th>التاريخ</th><th>المكان</th><th>عمليات</th></tr></thead><tbody id="accidentTableBody"></tbody></table></div>
         </div>
 
+        <!-- Tab: الجمعيات -->
         <div id="lawAssoc" style="display:none;">
             <form id="assocForm">
                 <div class="form-group">
@@ -156,6 +165,7 @@
                 </div>
                 <button type="submit" id="btn-assocForm" class="btn-save">حفظ سحابي +</button>
             </form>
+            <button class="btn-excel" onclick="exportTable('assocTable', 'جمعيات_الآباء')">⬇️ تصدير الجمعيات إلى Excel</button>
             <div class="table-container"><table id="assocTable"><thead><tr><th>المؤسسة</th><th>الوضعية</th><th>الجمعية</th><th>الرئيس</th><th>عمليات</th></tr></thead><tbody id="assocTableBody"></tbody></table></div>
         </div>
     </div>
@@ -173,6 +183,7 @@
             </div>
             <button type="submit" id="btn-partForm" class="btn-save">حفظ سحابي +</button>
         </form>
+        <button class="btn-excel" onclick="exportTable('partTable', 'سجل_الشراكات')">⬇️ تصدير الشراكات إلى Excel</button>
         <div class="table-container"><table id="partTable"><thead><tr><th>الأطراف</th><th>النوع</th><th>الموضوع</th><th>البداية</th><th>النهاية</th><th>عمليات</th></tr></thead><tbody id="partTableBody"></tbody></table></div>
     </div>
 
@@ -188,21 +199,25 @@
         
         <div id="cGen">
             <form id="commGForm"><div class="form-group"><input type="date" id="cgDate" required><input type="text" id="cgTopic" placeholder="الموضوع"></div><button type="submit" id="btn-commGForm" class="btn-save">حفظ سحابي +</button></form>
+            <button class="btn-excel" onclick="exportTable('cgTable', 'تواصل_عام')">⬇️ تصدير إلى Excel</button>
             <table id="cgTable"><thead><tr><th>التاريخ</th><th>الموضوع</th><th>عمليات</th></tr></thead><tbody id="cgTableBody"></tbody></table>
         </div>
         
         <div id="cDir" style="display:none;">
             <form id="dirForm"><div class="form-group"><input type="date" id="cdDate" required><input type="text" id="cdTopic" placeholder="نوع النشاط"><input type="text" id="cdSubject" placeholder="الموضوع"></div><button type="submit" id="btn-dirForm" class="btn-save">حفظ سحابي +</button></form>
+            <button class="btn-excel" onclick="exportTable('cdTable', 'أنشطة_المدير')">⬇️ تصدير إلى Excel</button>
             <table id="cdTable"><thead><tr><th>التاريخ</th><th>النوع</th><th>الموضوع</th><th>عمليات</th></tr></thead><tbody id="cdTableBody"></tbody></table>
         </div>
         
         <div id="cLic" style="display:none;">
             <form id="licForm"><div class="form-group"><input type="text" id="licSubject" placeholder="الموضوع" required><input type="text" id="licOwner" placeholder="الصاحب"><input type="date" id="licDateIn"></div><button type="submit" id="btn-licForm" class="btn-save">حفظ سحابي +</button></form>
+            <button class="btn-excel" onclick="exportTable('licTable', 'تراخيص_التصوير_والمؤسسات')">⬇️ تصدير إلى Excel</button>
             <table id="licTable"><thead><tr><th>الموضوع</th><th>الصاحب</th><th>تاريخ الإيداع</th><th>عمليات</th></tr></thead><tbody id="licTableBody"></tbody></table>
         </div>
         
         <div id="cInfo" style="display:none;">
             <form id="infoForm"><div class="form-group"><input type="text" id="infoSubject" placeholder="الموضوع" required><input type="text" id="infoOwner" placeholder="صاحب الطلب"><input type="date" id="infoDateIn"></div><button type="submit" id="btn-infoForm" class="btn-save">حفظ سحابي +</button></form>
+            <button class="btn-excel" onclick="exportTable('infoTable', 'طلبات_الحصول_على_معلومات')">⬇️ تصدير إلى Excel</button>
             <table id="infoTable"><thead><tr><th>الموضوع</th><th>الصاحب</th><th>تاريخ الإيداع</th><th>عمليات</th></tr></thead><tbody id="infoTableBody"></tbody></table>
         </div>
     </div>
@@ -225,7 +240,21 @@
     let currentEditId = null;
     let charts = {};
 
-    // 2. Data Management Functions[cite: 3]
+    // 2. Excel Export Function (Enhanced)
+    function exportTable(tableId, fileName) {
+        const table = document.getElementById(tableId);
+        // إنشاء نسخة مؤقتة من الجدول لإزالة عمود العمليات قبل التصدير
+        const clone = table.cloneNode(true);
+        const rows = clone.querySelectorAll('tr');
+        rows.forEach(row => {
+            if (row.lastElementChild) row.removeChild(row.lastElementChild);
+        });
+        
+        const wb = XLSX.utils.table_to_book(clone, { sheet: "Sheet1" });
+        XLSX.writeFile(wb, `${fileName}_${new Date().toLocaleDateString()}.xlsx`);
+    }
+
+    // 3. Data Management Functions[cite: 3]
     function saveToCloud(node, obj, btnId, originalTxt) {
         if (currentEditId) {
             db.ref(node + '/' + currentEditId).set(obj);
@@ -244,7 +273,7 @@
         }
     }
 
-    // 3. Realtime Sync for all Sections[cite: 3]
+    // 4. Realtime Sync for all Sections[cite: 3]
     function sync(node, tableId, renderFn) {
         db.ref(node).on('value', (snap) => {
             const data = snap.val();
@@ -275,7 +304,7 @@
                 <button class="btn-delete" onclick='deleteFromCloud("${node}", "${id}")'>🗑️</button></td>`;
     }
 
-    // 4. Form Handlers[cite: 3]
+    // 5. Form Handlers
     function editData(id, data, formId, btnId) {
         currentEditId = id;
         const form = document.getElementById(formId);
@@ -300,9 +329,7 @@
     document.getElementById('licForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('C_Lic', {subject: licSubject.value, owner: licOwner.value, dateIn: licDateIn.value}, 'btn-licForm', 'حفظ سحابي +'); e.target.reset(); };
     document.getElementById('infoForm').onsubmit = (e) => { e.preventDefault(); saveToCloud('C_Info', {subject: infoSubject.value, owner: infoOwner.value, dateIn: infoDateIn.value}, 'btn-infoForm', 'حفظ سحابي +'); e.target.reset(); };
 
-    // 5. Utility Functions[cite: 3]
-    function exportTable(id, name) { XLSX.utils.writeFile(XLSX.utils.table_to_book(document.getElementById(id)), `${name}.xlsx`); }
-    
+    // 6. Navigation Functions
     function showSection(id, el) {
         document.querySelectorAll('.section-box').forEach(s => s.classList.remove('active'));
         document.getElementById(id).classList.add('active');
@@ -319,15 +346,18 @@
     }
 
     function updateCharts() {
+        // تحديث الرسوم البيانية بناءً على أرقام قاعدة البيانات
         const getCount = (node, callback) => db.ref(node).once('value', s => callback(s.numChildren()));
         getCount('L_Disp', c1 => getCount('L_Court', c2 => getCount('L_Atk', c3 => {
-            charts.law.data.datasets[0].data = [c1, c2, c3];
-            charts.law.update();
+            if(charts.law) {
+                charts.law.data.datasets[0].data = [c1, c2, c3];
+                charts.law.update();
+            }
         })));
     }
 
     window.onload = () => {
-        const ctxConfig = (label, color) => ({ type: 'bar', data: { labels: ['A', 'B', 'C'], datasets: [{ label, data: [0,0,0], backgroundColor: color }] } });
+        const ctxConfig = (label, color) => ({ type: 'bar', data: { labels: ['منازعات', 'دعاوى', 'اعتداءات'], datasets: [{ label, data: [0,0,0], backgroundColor: color }] } });
         charts.law = new Chart(document.getElementById('lawChart'), ctxConfig('إحصائيات القانونية', '#1a5276'));
         charts.comm = new Chart(document.getElementById('commChart'), ctxConfig('إحصائيات التواصل', '#2980b9'));
         charts.other = new Chart(document.getElementById('otherChart'), ctxConfig('الشراكة والتراخيص', '#27ae60'));
