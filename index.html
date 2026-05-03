@@ -52,7 +52,7 @@
 <body>
 
 <div class="sidebar">
-    <h2>مديرية سيدي سليمان 2026</h2>
+    <h2>SAJCP SIDI SLIMANE</h2>
     <ul>
         <li class="active" onclick="showSection('dashSection', this)">📊 لوحة القيادة</li>
         <li onclick="showSection('lawSection', this)">⚖️ الشؤون القانونية</li>
@@ -102,7 +102,7 @@
                 <button type="submit" id="btn-lawForm" class="btn-save">حفظ سحابي +</button>
             </form>
             <button class="btn-excel" onclick="exportTable('lawTable', 'المنازعات_العامة')">⬇️ تصدير المنازعات إلى Excel</button>
-            <div class="table-container"><table id="lawTable"><thead><tr><th>تاريخ</th><th>موضوع</th><th>مؤسسة</th><th>سلك</th><th>مشتكي</th><th>مشتكى عليه</th><th>إجراءات</th><th>عمليات</th></tr></thead><tbody id="lawTableBody"></tbody></table></div>
+            <div class="table-container"><table id="lawTable"><thead><tr><th>تاريخ</th><th>موضوع</th><th>مؤسسة</th><th>سلك</th><th>مشتكي</th><th>مشتكى عليه</th><th>إجراءات</th><th>ملاحظات</th></tr></thead><tbody id="lawTableBody"></tbody></table></div>
         </div>
 
         <!-- Tab: الدعاوى -->
@@ -120,7 +120,7 @@
                 <button type="submit" id="btn-courtForm" class="btn-save">حفظ سحابي +</button>
             </form>
             <button class="btn-excel" onclick="exportTable('courtTable', 'تتبع_الدعاوى')">⬇️ تصدير الدعاوى إلى Excel</button>
-            <div class="table-container"><table id="courtTable"><thead><tr><th>المدعي</th><th>المدعى عليه</th><th>الموضوع</th><th>المآل</th><th>عمليات</th></tr></thead><tbody id="courtTableBody"></tbody></table></div>
+            <div class="table-container"><table id="courtTable"><thead><tr><th>المدعي</th><th>المدعى عليه</th><th>الموضوع</th><th>المآل</th><th>القرار النهائي</th></tr></thead><tbody id="courtTableBody"></tbody></table></div>
         </div>
         
         <!-- Tab: الاعتداءات -->
@@ -135,7 +135,7 @@
                 <button type="submit" id="btn-attackForm" class="btn-save">حفظ سحابي +</button>
             </form>
             <button class="btn-excel" onclick="exportTable('attackTable', 'سجل_الاعتداءات')">⬇️ تصدير الاعتداءات إلى Excel</button>
-            <div class="table-container"><table id="attackTable"><thead><tr><th>الجماعة</th><th>المؤسسة</th><th>التاريخ</th><th>النوع</th><th>عمليات</th></tr></thead><tbody id="attackTableBody"></tbody></table></div>
+            <div class="table-container"><table id="attackTable"><thead><tr><th>الجماعة</th><th>المؤسسة</th><th>التاريخ</th><th>نوع الاعتداء</th><th>الإجراء المتخد</th></tr></thead><tbody id="attackTableBody"></tbody></table></div>
         </div>
 
         <!-- Tab: الحوادث -->
@@ -166,7 +166,7 @@
                 <button type="submit" id="btn-assocForm" class="btn-save">حفظ سحابي +</button>
             </form>
             <button class="btn-excel" onclick="exportTable('assocTable', 'جمعيات_الآباء')">⬇️ تصدير الجمعيات إلى Excel</button>
-            <div class="table-container"><table id="assocTable"><thead><tr><th>المؤسسة</th><th>الوضعية</th><th>الجمعية</th><th>الرئيس</th><th>عمليات</th></tr></thead><tbody id="assocTableBody"></tbody></table></div>
+            <div class="table-container"><table id="assocTable"><thead><tr><th>المؤسسة</th><th>الوضعية</th><th>الجمعية</th><th>الرئيس</th><th>الامين</th></tr></thead><tbody id="assocTableBody"></tbody></table></div>
         </div>
     </div>
 
@@ -184,7 +184,7 @@
             <button type="submit" id="btn-partForm" class="btn-save">حفظ سحابي +</button>
         </form>
         <button class="btn-excel" onclick="exportTable('partTable', 'سجل_الشراكات')">⬇️ تصدير الشراكات إلى Excel</button>
-        <div class="table-container"><table id="partTable"><thead><tr><th>الأطراف</th><th>النوع</th><th>الموضوع</th><th>البداية</th><th>النهاية</th><th>عمليات</th></tr></thead><tbody id="partTableBody"></tbody></table></div>
+        <div class="table-container"><table id="partTable"><thead><tr><th>الأطراف</th><th>النوع</th><th>الموضوع</th><th>البداية</th><th>النهاية</th><th>ملاحظات</th></tr></thead><tbody id="partTableBody"></tbody></table></div>
     </div>
 
     <!-- COMMUNICATION SECTION -->
